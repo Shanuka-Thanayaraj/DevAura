@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevAura – Ultimate Mindful Developer Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-card: #f8f9fa;
+            --bg-hover: #e9ecef;
+            --text: #212529;
+            --text-muted: #6c757d;
+            --accent: #6a11cb;
+            --accent-hover: #5a0cb3;
+            --accent-secondary: #2575fc;
+            --accent-secondary-hover: #1c68e3;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --border: #dee2e6;
+            --border-light: #e9ecef;
+            --header-bg: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            --footer-bg: linear-gradient(135deg, #2c3e50 0%, #4a235a 100%);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --transition: all 0.2s ease;
+        }
+
+        .dark-mode {
+            --bg: #0a0a0a;
+            --bg-card: #1a1a1a;
+            --bg-hover: #252525;
+            --text: #f8f9fa;
+            --text-muted: #adb5bd;
+            --accent: #8a2be2;
+            --accent-hover: #7a1bd2;
+            --accent-secondary: #4dabf7;
+            --accent-secondary-hover: #3d9be7;
+            --border: #343a40;
+            --border-light: #495057;
+            --header-bg: linear-gradient(135deg, #2c3e50 0%, #4a235a 100%);
+            --footer-bg: linear-gradient(135deg, #1a252f 0%, #2d1b36 100%);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            background: var(--header-bg);
+            z-index: 1000;
+            padding: 0 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 22px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: white;
+            font-size: 24px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        nav a:hover, nav a.active {
+            color: white;
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: white;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 8px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .btn-icon:hover {
+            background-color: var(--bg-hover);
+            color: var(--text);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 8px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Main content */
+        main {
+            padding-top: 70px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.1) 0%, rgba(37, 117, 252, 0.1) 100%);
+            border-radius: var(--radius-lg);
+            margin: 24px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%236a11cb' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        /* Section titles */
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 80px 0 40px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Features grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+            color: var(--accent);
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-description {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .feature-details {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .feature-details ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-details li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-details li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Feature Detail View */
+        .feature-detail {
+            display: none;
+            margin-bottom: 40px;
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-header .feature-icon {
+            margin-bottom: 0;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 10px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .back-button:hover {
+            color: var(--text);
+            background-color: var(--bg-hover);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 40px;
+        }
+
+        .dashboard-header {
+            padding: 32px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: white;
+        }
+
+        .dashboard-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .dashboard-body {
+            padding: 32px;
+        }
+
+        /* Settings cards */
+        .setting-card {
+            background-color: var(--bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .setting-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .setting-card h3 i {
+            color: var(--accent);
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+            background-color: var(--bg-card);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+
+        .toggle-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-radius: var(--radius);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .toggle-label {
+            font-weight: 500;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            border-radius: 34px;
+            transition: var(--transition);
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--accent);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Profile items */
+        .profile-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-radius: var(--radius);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .profile-item:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .profile-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .profile-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon.edit:hover {
+            color: var(--accent);
+        }
+
+        .btn-icon.delete:hover {
+            color: var(--danger);
+        }
+
+        /* Shortkeys */
+        .shortkey-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-radius: var(--radius);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .shortkey-item:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .shortkey-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .shortkey-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .shortkey-display {
+            background-color: var(--bg);
+            padding: 6px 12px;
+            border-radius: var(--radius);
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            border: 1px solid var(--border-light);
+        }
+
+        /* Copy history */
+        .copy-history {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .copy-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border-radius: var(--radius);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .copy-item:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .copy-text {
+            flex: 1;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .copy-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Self Awareness */
+        .awareness-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .awareness-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .awareness-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .awareness-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .awareness-card h3 i {
+            color: var(--accent);
+        }
+
+        .time-input {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .time-input input {
+            flex: 1;
+            padding: 10px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .star {
+            font-size: 24px;
+            color: var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .star.active {
+            color: var(--warning);
+        }
+
+        .stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .stat {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background-color: var(--bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 40px;
+            background: var(--footer-bg);
+            color: white;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Edit Mode */
+        .edit-mode {
+            display: none;
+            background-color: rgba(106, 17, 203, 0.05);
+            border: 2px dashed var(--accent);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .edit-mode.active {
+            display: block;
+        }
+
+        .edit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .edit-header h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .edit-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            margin-bottom: 24px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        /* Form enhancements */
+        .form-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+            background-color: var(--bg-card);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        /* Utility classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        .mt-4 {
+            margin-top: 24px;
+        }
+
+        .mb-4 {
+            margin-bottom: 24px;
+        }
+
+        .row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .row, .form-row {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-body {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" data-page="home">
+                <i class="fas fa-code logo-icon"></i>
+                DevAura
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="features">Features</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Home Page -->
+            <section id="home" class="page">
+                <div class="hero">
+                    <h1>Code with Focus, Build with Purpose</h1>
+                    <p>DevAura is the ultimate mindful developer suite designed to enhance productivity, reduce distractions, and promote healthy coding habits.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" data-page="features">
+                            <i class="fas fa-rocket"></i>
+                            Explore Features
+                        </button>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Why Developers Love DevAura</h2>
+                <p class="section-subtitle">Built by developers, for developers. Our tools integrate seamlessly into your workflow.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card" data-feature="mindful-breaks">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="feature-title">Mindful Breaks</h3>
+                        <p class="feature-description">Intelligent break scheduling with Pomodoro technique, breathing exercises, and stretch guides.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li>Customizable Pomodoro timer</li>
+                                <li>Guided breathing exercises</li>
+                                <li>Developer-specific stretches</li>
+                                <li>Break activity suggestions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card" data-feature="custom-shortkeys">
+                        <div class="feature-icon">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <h3 class="feature-title">Custom Shortkeys</h3>
+                        <p class="feature-description">Create custom keyboard shortcuts for any action, command, or workflow automation.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li>Unlimited custom shortcuts</li>
+                                <li>Multi-action sequences</li>
+                                <li>Cross-platform compatibility</li>
+                                <li>Context-aware triggers</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card" data-feature="autofill-pro">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3 class="feature-title">AutoFill Pro</h3>
+                        <p class="feature-description">Secure profile management with support for 20+ field types and context-aware autofill.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li>Multiple profile support</li>
+                                <li>Advanced field detection</li>
+                                <li>Secure encryption</li>
+                                <li>Cross-browser sync</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card" data-feature="smart-copy">
+                        <div class="feature-icon">
+                            <i class="fas fa-copy"></i>
+                        </div>
+                        <h3 class="feature-title">Smart Copy</h3>
+                        <p class="feature-description">Enhanced clipboard with history, automatic formatting, and intelligent snippet management.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li>Unlimited clipboard history</li>
+                                <li>Automatic code formatting</li>
+                                <li>Snippet organization</li>
+                                <li>Cross-device sync</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card" data-feature="self-awareness">
+                        <div class="feature-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="feature-title">Self Awareness</h3>
+                        <p class="feature-description">Track your daily habits, schedule breaks, and monitor your wellbeing with personalized insights.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li>Daily task scheduling</li>
+                                <li>Water & break reminders</li>
+                                <li>Exercise tracking</li>
+                                <li>Star rating system</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Page -->
+            <section id="features" class="page" hidden>
+                <h2 class="section-title">All Features</h2>
+                <p class="section-subtitle">Click on any feature to configure its settings</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card" data-feature="mindful-breaks">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="feature-title">Mindful Breaks</h3>
+                        <p class="feature-description">Intelligent break scheduling with Pomodoro technique, breathing exercises, and stretch guides.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li>Customizable Pomodoro timer</li>
+                                <li>Guided breathing exercises</li>
+                                <li>Developer-specific stretches</li>
+                                <li>Break activity suggestions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card" data-feature="custom-shortkeys">
+                        <div class="feature-icon">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <h3 class="feature-title">Custom Shortkeys</h3>
+                        <p class="feature-description">Create custom keyboard shortcuts for any action, command, or workflow automation.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li>Unlimited custom shortcuts</li>
+                                <li>Multi-action sequences</li>
+                                <li>Cross-platform compatibility</li>
+                                <li>Context-aware triggers</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card" data-feature="autofill-pro">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3 class="feature-title">AutoFill Pro</h3>
+                        <p class="feature-description">Secure profile management with support for 20+ field types and context-aware autofill.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li>Multiple profile support</li>
+                                <li>Advanced field detection</li>
+                                <li>Secure encryption</li>
+                                <li>Cross-browser sync</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card" data-feature="smart-copy">
+                        <div class="feature-icon">
+                            <i class="fas fa-copy"></i>
+                        </div>
+                        <h3 class="feature-title">Smart Copy</h3>
+                        <p class="feature-description">Enhanced clipboard with history, automatic formatting, and intelligent snippet management.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li>Unlimited clipboard history</li>
+                                <li>Automatic code formatting</li>
+                                <li>Snippet organization</li>
+                                <li>Cross-device sync</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card" data-feature="self-awareness">
+                        <div class="feature-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="feature-title">Self Awareness</h3>
+                        <p class="feature-description">Track your daily habits, schedule breaks, and monitor your wellbeing with personalized insights.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li>Daily task scheduling</li>
+                                <li>Water & break reminders</li>
+                                <li>Exercise tracking</li>
+                                <li>Star rating system</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feature Detail Views -->
+            <div id="feature-details">
+                <!-- Mindful Breaks Detail -->
+                <div class="feature-detail" id="mindful-breaks-detail">
+                    <div class="feature-header">
+                        <h2><i class="fas fa-brain feature-icon"></i> Mindful Breaks</h2>
+                        <a href="#" class="back-button" data-page="features">
+                            <i class="fas fa-arrow-left"></i> Back to Features
+                        </a>
+                    </div>
+                    
+                    <div class="dashboard">
+                        <div class="dashboard-header">
+                            <h2>Mindful Breaks Settings</h2>
+                            <p>Schedule breaks to maintain focus and prevent burnout</p>
+                        </div>
+                        <div class="dashboard-body">
+                            <div class="setting-card">
+                                <h3><i class="fas fa-clock"></i> Break Scheduling</h3>
+                                <div class="toggle-group">
+                                    <div class="toggle-label">Enable Mindful Breaks</div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="breaks-enabled" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="input-group">
+                                            <label>Work Duration (minutes)</label>
+                                            <input type="number" id="work-duration" value="25" min="1">
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="input-group">
+                                            <label>Short Break (minutes)</label>
+                                            <input type="number" id="short-break" value="5" min="1">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Long Break (minutes)</label>
+                                    <input type="number" id="long-break" value="15" min="1">
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Long Break After</label>
+                                    <select id="break-frequency">
+                                        <option>4 work sessions</option>
+                                        <option selected>5 work sessions</option>
+                                        <option>6 work sessions</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Edit Mode for Break Settings -->
+                                <div class="edit-mode" id="break-settings-edit">
+                                    <div class="edit-header">
+                                        <h4>Edit Break Settings</h4>
+                                        <div class="edit-actions">
+                                            <button class="btn btn-primary btn-sm" onclick="saveBreakSettings()">
+                                                <i class="fas fa-save"></i> Save
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" onclick="cancelBreakSettings()">
+                                                <i class="fas fa-times"></i> Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Custom Break Message</label>
+                                        <textarea rows="3" placeholder="Time for a break! Stand up, stretch, and look away from the screen."></textarea>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Break Sound Notification</label>
+                                        <select>
+                                            <option>Gentle Chime</option>
+                                            <option>Bell</option>
+                                            <option>Nature Sounds</option>
+                                            <option>No Sound</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-4">
+                                    <button class="btn btn-secondary" onclick="toggleEditMode('break-settings-edit')">
+                                        <i class="fas fa-edit"></i> Edit Break Settings
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h3><i class="fas fa-dumbbell"></i> Break Activities</h3>
+                                <div class="input-group">
+                                    <label>Preferred Break Type</label>
+                                    <select id="break-type">
+                                        <option>Breathing Exercises</option>
+                                        <option selected>Stretch Guides</option>
+                                        <option>Quick Walk</option>
+                                        <option>Eye Exercises</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="profile-item">
+                                    <div class="profile-info">
+                                        <h4>Stretch: Neck Rolls</h4>
+                                        <p>Duration: 2 minutes • Difficulty: Easy</p>
+                                    </div>
+                                    <div class="profile-actions">
+                                        <button class="btn-icon edit" onclick="toggleEditMode('stretch-edit')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Edit Mode for Stretch Activity -->
+                                <div class="edit-mode" id="stretch-edit">
+                                    <div class="edit-header">
+                                        <h4>Edit Stretch Activity</h4>
+                                        <div class="edit-actions">
+                                            <button class="btn btn-primary btn-sm">
+                                                <i class="fas fa-save"></i> Save
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('stretch-edit')">
+                                                <i class="fas fa-times"></i> Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Activity Name</label>
+                                            <input type="text" value="Neck Rolls">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Duration (minutes)</label>
+                                            <input type="number" value="2" min="1">
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Instructions</label>
+                                        <textarea rows="3">Slowly roll your head in a circular motion, first clockwise then counter-clockwise. Repeat 5 times each direction.</textarea>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Difficulty</label>
+                                        <select>
+                                            <option>Easy</option>
+                                            <option>Medium</option>
+                                            <option>Hard</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-4">
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-plus"></i> Add New Activity
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Shortkeys Detail -->
+                <div class="feature-detail" id="custom-shortkeys-detail">
+                    <div class="feature-header">
+                        <h2><i class="fas fa-keyboard feature-icon"></i> Custom Shortkeys</h2>
+                        <a href="#" class="back-button" data-page="features">
+                            <i class="fas fa-arrow-left"></i> Back to Features
+                        </a>
+                    </div>
+                    
+                    <div class="dashboard">
+                        <div class="dashboard-header">
+                            <h2>Custom Shortkeys Settings</h2>
+                            <p>Create keyboard shortcuts for your most used actions</p>
+                        </div>
+                        <div class="dashboard-body">
+                            <div class="setting-card">
+                                <h3><i class="fas fa-plus-circle"></i> Add New Shortkey</h3>
+                                <div class="input-group">
+                                    <label>Action Name</label>
+                                    <input type="text" placeholder="Toggle Code Comment">
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Key Combination</label>
+                                    <input type="text" placeholder="Ctrl + Alt + K">
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Application Scope</label>
+                                    <select>
+                                        <option>All Applications</option>
+                                        <option selected>VS Code</option>
+                                        <option>Chrome</option>
+                                        <option>Terminal</option>
+                                        <option>Figma</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Description</label>
+                                    <textarea rows="2" placeholder="Describe what this shortcut does..."></textarea>
+                                </div>
+                                
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Save Shortkey
+                                </button>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h3><i class="fas fa-list-ul"></i> Active Shortkeys</h3>
+                                <div class="shortkey-item">
+                                    <div class="shortkey-info">
+                                        <h4>Copy and auto-format as JSON</h4>
+                                        <p>Formats copied JSON with proper indentation • VS Code</p>
+                                    </div>
+                                    <div class="shortkey-actions">
+                                        <span class="shortkey-display">Ctrl + Shift + C</span>
+                                        <button class="btn-icon edit" onclick="toggleEditMode('shortkey-edit-1')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Edit Mode for Shortkey -->
+                                <div class="edit-mode" id="shortkey-edit-1">
+                                    <div class="edit-header">
+                                        <h4>Edit Shortkey</h4>
+                                        <div class="edit-actions">
+                                            <button class="btn btn-primary btn-sm">
+                                                <i class="fas fa-save"></i> Save
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('shortkey-edit-1')">
+                                                <i class="fas fa-times"></i> Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Action Name</label>
+                                        <input type="text" value="Copy and auto-format as JSON">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Key Combination</label>
+                                        <input type="text" value="Ctrl + Shift + C">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Application Scope</label>
+                                        <select>
+                                            <option>All Applications</option>
+                                            <option selected>VS Code</option>
+                                            <option>Chrome</option>
+                                            <option>Terminal</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Description</label>
+                                        <textarea rows="2">Formats copied JSON with proper indentation and syntax highlighting</textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="shortkey-item">
+                                    <div class="shortkey-info">
+                                        <h4>Paste as Plain Text</h4>
+                                        <p>Strips formatting from pasted content • All Applications</p>
+                                    </div>
+                                    <div class="shortkey-actions">
+                                        <span class="shortkey-display">Ctrl + Alt + V</span>
+                                        <button class="btn-icon edit" onclick="toggleEditMode('shortkey-edit-2')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Edit Mode for Second Shortkey -->
+                                <div class="edit-mode" id="shortkey-edit-2">
+                                    <div class="edit-header">
+                                        <h4>Edit Shortkey</h4>
+                                        <div class="edit-actions">
+                                            <button class="btn btn-primary btn-sm">
+                                                <i class="fas fa-save"></i> Save
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('shortkey-edit-2')">
+                                                <i class="fas fa-times"></i> Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Action Name</label>
+                                        <input type="text" value="Paste as Plain Text">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Key Combination</label>
+                                        <input type="text" value="Ctrl + Alt + V">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Application Scope</label>
+                                        <select>
+                                            <option selected>All Applications</option>
+                                            <option>VS Code</option>
+                                            <option>Chrome</option>
+                                            <option>Terminal</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Description</label>
+                                        <textarea rows="2">Removes all formatting from pasted text and preserves only plain content</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AutoFill Pro Detail -->
+                <div class="feature-detail" id="autofill-pro-detail">
+                    <div class="feature-header">
+                        <h2><i class="fas fa-user-plus feature-icon"></i> AutoFill Pro</h2>
+                        <a href="#" class="back-button" data-page="features">
+                            <i class="fas fa-arrow-left"></i> Back to Features
+                        </a>
+                    </div>
+                    
+                    <div class="dashboard">
+                        <div class="dashboard-header">
+                            <h2>AutoFill Pro Settings</h2>
+                            <p>Manage your profiles and autofill settings</p>
+                        </div>
+                        <div class="dashboard-body">
+                            <div class="setting-card">
+                                <h3><i class="fas fa-user-plus"></i> Add New Profile</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Profile Name</label>
+                                        <input type="text" placeholder="Work Profile">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Profile Type</label>
+                                        <select>
+                                            <option>Personal</option>
+                                            <option selected>Work</option>
+                                            <option>Development</option>
+                                            <option>Testing</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" placeholder="Alex">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" placeholder="Rivera">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" placeholder="alex@dev.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Phone</label>
+                                        <input type="tel" placeholder="(555) 123-4567">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Date of Birth</label>
+                                        <input type="date">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Age</label>
+                                        <input type="number" placeholder="28">
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Address</label>
+                                    <input type="text" placeholder="Street Address">
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>City</label>
+                                        <input type="text" placeholder="San Francisco">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>ZIP Code</label>
+                                        <input type="text" placeholder="94105">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>GitHub Username</label>
+                                        <input type="text" placeholder="alexriver">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>LinkedIn</label>
+                                        <input type="text" placeholder="linkedin.com/in/alexrivera">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Credit Card Number</label>
+                                        <input type="text" placeholder="4242 4242 4242 4242">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Expiry Date</label>
+                                        <input type="text" placeholder="MM/YY">
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Save Profile
+                                </button>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h3><i class="fas fa-users"></i> Saved Profiles</h3>
+                                <div class="profile-item">
+                                    <div class="profile-info">
+                                        <h4>Work Profile</h4>
+                                        <p>Alex Rivera • alex@work.com • github.com/alex-work • Card •••• 4242</p>
+                                    </div>
+                                    <div class="profile-actions">
+                                        <button class="btn-icon edit" onclick="toggleEditMode('profile-edit-1')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Edit Mode for Profile -->
+                                <div class="edit-mode" id="profile-edit-1">
+                                    <div class="edit-header">
+                                        <h4>Edit Profile</h4>
+                                        <div class="edit-actions">
+                                            <button class="btn btn-primary btn-sm">
+                                                <i class="fas fa-save"></i> Save
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('profile-edit-1')">
+                                                <i class="fas fa-times"></i> Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Profile Name</label>
+                                            <input type="text" value="Work Profile">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Profile Type</label>
+                                            <select>
+                                                <option>Personal</option>
+                                                <option selected>Work</option>
+                                                <option>Development</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>First Name</label>
+                                            <input type="text" value="Alex">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Last Name</label>
+                                            <input type="text" value="Rivera">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Email</label>
+                                            <input type="email" value="alex@work.com">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Phone</label>
+                                            <input type="tel" value="(555) 123-4567">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="profile-item">
+                                    <div class="profile-info">
+                                        <h4>Personal Dev</h4>
+                                        <p>Alex Rivera • alex.rivera@gmail.com • github.com/alexriver • Card •••• 9012</p>
+                                    </div>
+                                    <div class="profile-actions">
+                                        <button class="btn-icon edit" onclick="toggleEditMode('profile-edit-2')">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Edit Mode for Second Profile -->
+                                <div class="edit-mode" id="profile-edit-2">
+                                    <div class="edit-header">
+                                        <h4>Edit Profile</h4>
+                                        <div class="edit-actions">
+                                            <button class="btn btn-primary btn-sm">
+                                                <i class="fas fa-save"></i> Save
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('profile-edit-2')">
+                                                <i class="fas fa-times"></i> Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Profile Name</label>
+                                            <input type="text" value="Personal Dev">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Profile Type</label>
+                                            <select>
+                                                <option selected>Personal</option>
+                                                <option>Work</option>
+                                                <option>Development</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>First Name</label>
+                                            <input type="text" value="Alex">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Last Name</label>
+                                            <input type="text" value="Rivera">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Email</label>
+                                            <input type="email" value="alex.rivera@gmail.com">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Phone</label>
+                                            <input type="tel" value="(555) 987-6543">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Copy Detail -->
+                <div class="feature-detail" id="smart-copy-detail">
+                    <div class="feature-header">
+                        <h2><i class="fas fa-copy feature-icon"></i> Smart Copy</h2>
+                        <a href="#" class="back-button" data-page="features">
+                            <i class="fas fa-arrow-left"></i> Back to Features
+                        </a>
+                    </div>
+                    
+                    <div class="dashboard">
+                        <div class="dashboard-header">
+                            <h2>Smart Copy Settings</h2>
+                            <p>Enhanced clipboard with history and formatting</p>
+                        </div>
+                        <div class="dashboard-body">
+                            <div class="setting-card">
+                                <h3><i class="fas fa-cog"></i> Settings</h3>
+                                <div class="toggle-group">
+                                    <div class="toggle-label">Enable Smart Copy</div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="smart-copy-enabled" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Maximum History Items</label>
+                                    <input type="number" id="history-max" value="100" min="1">
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Auto-Format JSON on Copy</label>
+                                    <select id="json-format">
+                                        <option>Always Pretty Print</option>
+                                        <option>Always Minify</option>
+                                        <option selected>Do Nothing</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label>Auto-Format Code Snippets</label>
+                                    <select>
+                                        <option>All Languages</option>
+                                        <option selected>JavaScript/TypeScript</option>
+                                        <option>Python</option>
+                                        <option>HTML/CSS</option>
+                                        <option>None</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Edit Mode for Smart Copy Settings -->
+                                <div class="edit-mode" id="smart-copy-edit">
+                                    <div class="edit-header">
+                                        <h4>Advanced Settings</h4>
+                                        <div class="edit-actions">
+                                            <button class="btn btn-primary btn-sm">
+                                                <i class="fas fa-save"></i> Save
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('smart-copy-edit')">
+                                                <i class="fas fa-times"></i> Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Clipboard Sync Across Devices</label>
+                                        <select>
+                                            <option>Enabled</option>
+                                            <option selected>Disabled</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Auto-delete After (days)</label>
+                                        <input type="number" value="30" min="1">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Exclude Applications</label>
+                                        <textarea rows="2" placeholder="List applications to exclude from clipboard tracking..."></textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-4">
+                                    <button class="btn btn-secondary" onclick="toggleEditMode('smart-copy-edit')">
+                                        <i class="fas fa-cog"></i> Advanced Settings
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-card">
+                                <h3><i class="fas fa-clipboard-list"></i> Clipboard History</h3>
+                                <div class="copy-history">
+                                    <div class="copy-item">
+                                        <div class="copy-text">const x = 1; // sample snippet</div>
+                                        <div class="copy-time">1 hour ago</div>
+                                        <div class="copy-actions">
+                                            <button class="btn-icon">
+                                                <i class="fas fa-copy"></i>
+                                            </button>
+                                            <button class="btn-icon edit" onclick="toggleEditMode('copy-edit-1')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Edit Mode for Copy Item -->
+                                    <div class="edit-mode" id="copy-edit-1">
+                                        <div class="edit-header">
+                                            <h4>Edit Clipboard Item</h4>
+                                            <div class="edit-actions">
+                                                <button class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-save"></i> Save
+                                                </button>
+                                                <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('copy-edit-1')">
+                                                    <i class="fas fa-times"></i> Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Content</label>
+                                            <textarea rows="3">const x = 1; // sample snippet</textarea>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Category</label>
+                                            <select>
+                                                <option>Code</option>
+                                                <option selected>Text</option>
+                                                <option>URL</option>
+                                                <option>Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Tags</label>
+                                            <input type="text" value="javascript, sample">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="copy-item">
+                                        <div class="copy-text">https://example.com?utm_source=test&utm_medium=chat</div>
+                                        <div class="copy-time">20 minutes ago</div>
+                                        <div class="copy-actions">
+                                            <button class="btn-icon">
+                                                <i class="fas fa-copy"></i>
+                                            </button>
+                                            <button class="btn-icon edit" onclick="toggleEditMode('copy-edit-2')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Edit Mode for Second Copy Item -->
+                                    <div class="edit-mode" id="copy-edit-2">
+                                        <div class="edit-header">
+                                            <h4>Edit Clipboard Item</h4>
+                                            <div class="edit-actions">
+                                                <button class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-save"></i> Save
+                                                </button>
+                                                <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('copy-edit-2')">
+                                                    <i class="fas fa-times"></i> Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Content</label>
+                                            <textarea rows="3">https://example.com?utm_source=test&utm_medium=chat</textarea>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Category</label>
+                                            <select>
+                                                <option>Code</option>
+                                                <option>Text</option>
+                                                <option selected>URL</option>
+                                                <option>Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Tags</label>
+                                            <input type="text" value="url, example">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mt-4">
+                                    <div class="col">
+                                        <button class="btn btn-secondary">
+                                            <i class="fas fa-broom"></i>
+                                            Clear History
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <button class="btn btn-secondary">
+                                            <i class="fas fa-plus"></i>
+                                            Add Sample
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Self Awareness Detail -->
+                <div class="feature-detail" id="self-awareness-detail">
+                    <div class="feature-header">
+                        <h2><i class="fas fa-heartbeat feature-icon"></i> Self Awareness</h2>
+                        <a href="#" class="back-button" data-page="features">
+                            <i class="fas fa-arrow-left"></i> Back to Features
+                        </a>
+                    </div>
+                    
+                    <div class="dashboard">
+                        <div class="dashboard-header">
+                            <h2>Self Awareness Settings</h2>
+                            <p>Track your daily habits and wellbeing</p>
+                        </div>
+                        <div class="dashboard-body">
+                            <div class="awareness-grid">
+                                <div class="awareness-card">
+                                    <h3><i class="fas fa-user-circle"></i> Personal Details</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Age</label>
+                                            <input type="number" placeholder="28">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Weight (kg)</label>
+                                            <input type="number" placeholder="70">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Height (cm)</label>
+                                            <input type="number" placeholder="175">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Sleep Goal (hrs)</label>
+                                            <input type="number" placeholder="7.5" step="0.5">
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Health Notes</label>
+                                        <textarea rows="2" placeholder="Any health considerations..."></textarea>
+                                    </div>
+                                    
+                                    <!-- Edit Mode for Personal Details -->
+                                    <div class="edit-mode" id="personal-details-edit">
+                                        <div class="edit-header">
+                                            <h4>Edit Personal Details</h4>
+                                            <div class="edit-actions">
+                                                <button class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-save"></i> Save
+                                                </button>
+                                                <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('personal-details-edit')">
+                                                    <i class="fas fa-times"></i> Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Blood Type</label>
+                                                <select>
+                                                    <option>A+</option>
+                                                    <option>A-</option>
+                                                    <option>B+</option>
+                                                    <option>B-</option>
+                                                    <option>AB+</option>
+                                                    <option>AB-</option>
+                                                    <option>O+</option>
+                                                    <option>O-</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Allergies</label>
+                                                <input type="text" placeholder="List any allergies...">
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Emergency Contact</label>
+                                            <input type="text" placeholder="Name and phone number">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-center mt-4">
+                                        <button class="btn btn-secondary" onclick="toggleEditMode('personal-details-edit')">
+                                            <i class="fas fa-edit"></i> Edit Details
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="awareness-card">
+                                    <h3><i class="fas fa-tasks"></i> Daily Tasks</h3>
+                                    <div class="input-group">
+                                        <label>Task Name</label>
+                                        <input type="text" placeholder="Code Review">
+                                    </div>
+                                    <div class="time-input">
+                                        <input type="time" value="09:00">
+                                        <button class="btn btn-primary">Add</button>
+                                    </div>
+                                    <div class="task-list">
+                                        <div class="profile-item">
+                                            <div class="profile-info">
+                                                <h4>Morning Standup</h4>
+                                                <p>09:30 AM</p>
+                                            </div>
+                                            <div class="profile-actions">
+                                                <button class="btn-icon edit" onclick="toggleEditMode('task-edit-1')">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn-icon delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Edit Mode for Task -->
+                                        <div class="edit-mode" id="task-edit-1">
+                                            <div class="edit-header">
+                                                <h4>Edit Task</h4>
+                                                <div class="edit-actions">
+                                                    <button class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-save"></i> Save
+                                                    </button>
+                                                    <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('task-edit-1')">
+                                                        <i class="fas fa-times"></i> Cancel
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Task Name</label>
+                                                <input type="text" value="Morning Standup">
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Time</label>
+                                                <input type="time" value="09:30">
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Description</label>
+                                                <textarea rows="2">Daily team synchronization meeting</textarea>
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Priority</label>
+                                                <select>
+                                                    <option>Low</option>
+                                                    <option selected>Medium</option>
+                                                    <option>High</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="profile-item">
+                                            <div class="profile-info">
+                                                <h4>Code Review</h4>
+                                                <p>11:00 AM</p>
+                                            </div>
+                                            <div class="profile-actions">
+                                                <button class="btn-icon edit" onclick="toggleEditMode('task-edit-2')">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn-icon delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Edit Mode for Second Task -->
+                                        <div class="edit-mode" id="task-edit-2">
+                                            <div class="edit-header">
+                                                <h4>Edit Task</h4>
+                                                <div class="edit-actions">
+                                                    <button class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-save"></i> Save
+                                                    </button>
+                                                    <button class="btn btn-secondary btn-sm" onclick="toggleEditMode('task-edit-2')">
+                                                        <i class="fas fa-times"></i> Cancel
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Task Name</label>
+                                                <input type="text" value="Code Review">
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Time</label>
+                                                <input type="time" value="11:00">
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Description</label>
+                                                <textarea rows="2">Review pull requests and provide feedback</textarea>
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Priority</label>
+                                                <select>
+                                                    <option>Low</option>
+                                                    <option selected>Medium</option>
+                                                    <option>High</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="awareness-card">
+                                    <h3><i class="fas fa-tint"></i> Water Reminders</h3>
+                                    <div class="toggle-group">
+                                        <div class="toggle-label">Enable Water Reminders</div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Reminder Interval (minutes)</label>
+                                        <input type="number" value="60" min="15">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Daily Water Goal (liters)</label>
+                                        <input type="number" value="2.5" step="0.1">
+                                    </div>
+                                    <div class="stats">
+                                        <div class="stat">
+                                            <div class="stat-value">5</div>
+                                            <div class="stat-label">Glasses Today</div>
+                                        </div>
+                                        <div class="stat">
+                                            <div class="stat-value">2.1L</div>
+                                            <div class="stat-label">Total</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="awareness-card">
+                                    <h3><i class="fas fa-dumbbell"></i> Exercise Schedule</h3>
+                                    <div class="input-group">
+                                        <label>Exercise Type</label>
+                                        <select>
+                                            <option>Stretching</option>
+                                            <option>Walking</option>
+                                            <option>Yoga</option>
+                                            <option>Workout</option>
+                                        </select>
+                                    </div>
+                                    <div class="time-input">
+                                        <input type="time" value="17:00">
+                                        <button class="btn btn-primary">Add</button>
+                                    </div>
+                                    <div class="stats">
+                                        <div class="stat">
+                                            <div class="stat-value">3</div>
+                                            <div class="stat-label">This Week</div>
+                                        </div>
+                                        <div class="stat">
+                                            <div class="stat-value">45m</div>
+                                            <div class="stat-label">Avg. Duration</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="awareness-card">
+                                    <h3><i class="fas fa-bed"></i> Sleep Tracking</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Bedtime</label>
+                                            <input type="time" value="23:00">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Wake Time</label>
+                                            <input type="time" value="07:00">
+                                        </div>
+                                    </div>
+                                    <div class="stats">
+                                        <div class="stat">
+                                            <div class="stat-value">6.5</div>
+                                            <div class="stat-label">Avg. Hours</div>
+                                        </div>
+                                        <div class="stat">
+                                            <div class="stat-value">85%</div>
+                                            <div class="stat-label">Quality</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="awareness-card">
+                                    <h3><i class="fas fa-star"></i> Daily Rating</h3>
+                                    <p class="text-muted">Rate your day to track your wellbeing over time</p>
+                                    <div class="star-rating">
+                                        <span class="star" data-rating="1">★</span>
+                                        <span class="star" data-rating="2">★</span>
+                                        <span class="star active" data-rating="3">★</span>
+                                        <span class="star" data-rating="4">★</span>
+                                        <span class="star" data-rating="5">★</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Daily Notes</label>
+                                        <textarea rows="2" placeholder="How was your day?"></textarea>
+                                    </div>
+                                    <div class="stats">
+                                        <div class="stat">
+                                            <div class="stat-value">3.8</div>
+                                            <div class="stat-label">Avg. Rating</div>
+                                        </div>
+                                        <div class="stat">
+                                            <div class="stat-value">21</div>
+                                            <div class="stat-label">Days Tracked</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Page -->
+            <section id="contact" class="page" hidden>
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">We're here to help you get the most out of DevAura</p>
+                
+                <div class="dashboard">
+                    <div class="dashboard-body">
+                        <div class="setting-card">
+                            <h3><i class="fas fa-envelope"></i> Contact Information</h3>
+                            <div class="input-group">
+                                <label>Email</label>
+                                <input type="text" value="hello@devaura.app" readonly>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Response Time</label>
+                                <input type="text" value="Under 4 hours" readonly>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Documentation</label>
+                                <input type="text" value="docs.devaura.app" readonly>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Community</label>
+                                <input type="text" value="community.devaura.app" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h3><i class="fas fa-paper-plane"></i> Send us a Message</h3>
+                            <div class="input-group">
+                                <label>Your Name</label>
+                                <input type="text" placeholder="Enter your name">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Your Email</label>
+                                <input type="email" placeholder="Enter your email">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Subject</label>
+                                <select>
+                                    <option>General Inquiry</option>
+                                    <option>Feature Request</option>
+                                    <option>Bug Report</option>
+                                    <option>Technical Support</option>
+                                    <option>Partnership</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Message</label>
+                                <textarea rows="5" placeholder="How can we help you?"></textarea>
+                            </div>
+                            
+                            <button class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                                Send Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>DevAura</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7);">The ultimate mindful developer suite designed to enhance productivity and promote healthy coding habits.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Features</h3>
+                    <ul>
+                        <li><a href="#" data-feature="mindful-breaks">Mindful Breaks</a></li>
+                        <li><a href="#" data-feature="custom-shortkeys">Custom Shortkeys</a></li>
+                        <li><a href="#" data-feature="autofill-pro">AutoFill Pro</a></li>
+                        <li><a href="#" data-feature="smart-copy">Smart Copy</a></li>
+                        <li><a href="#" data-feature="self-awareness">Self Awareness</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 DevAura. All rights reserved. Built with ❤️ for developers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const pages = document.querySelectorAll('.page');
+            const featureDetails = document.querySelectorAll('.feature-detail');
+            const navLinks = document.querySelectorAll('nav a');
+            const themeToggle = document.getElementById('themeToggle');
+            
+            function showPage(pageId) {
+                // Hide all pages and feature details
+                pages.forEach(page => {
+                    page.hidden = page.id !== pageId;
+                });
+                
+                featureDetails.forEach(detail => {
+                    detail.style.display = 'none';
+                });
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                window.scrollTo(0, 0);
+            }
+            
+            function showFeatureDetail(featureId) {
+                // Hide all pages and feature details
+                pages.forEach(page => {
+                    page.hidden = true;
+                });
+                
+                featureDetails.forEach(detail => {
+                    detail.style.display = 'none';
+                });
+                
+                // Show the selected feature detail
+                const featureDetail = document.getElementById(`${featureId}-detail`);
+                if (featureDetail) {
+                    featureDetail.style.display = 'block';
+                }
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                window.scrollTo(0, 0);
+            }
+            
+            // Set up navigation
+            document.querySelectorAll('[data-page]').forEach(element => {
+                element.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Set up feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const featureId = this.getAttribute('data-feature');
+                    showFeatureDetail(featureId);
+                });
+            });
+            
+            // Set up footer feature links
+            document.querySelectorAll('footer [data-feature]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const featureId = this.getAttribute('data-feature');
+                    showFeatureDetail(featureId);
+                });
+            });
+            
+            // Set up theme toggle
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('dark-mode')) {
+                    icon.className = 'fas fa-sun';
+                } else {
+                    icon.className = 'fas fa-moon';
+                }
+            });
+            
+            // Set up star rating
+            document.querySelectorAll('.star').forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = this.getAttribute('data-rating');
+                    const stars = this.parentElement.querySelectorAll('.star');
+                    
+                    stars.forEach((s, index) => {
+                        if (index < rating) {
+                            s.classList.add('active');
+                        } else {
+                            s.classList.remove('active');
+                        }
+                    });
+                });
+            });
+            
+            // Set up hamburger menu for mobile
+            const hamburger = document.getElementById('hamburger');
+            const nav = document.querySelector('nav ul');
+            
+            hamburger.addEventListener('click', function() {
+                const isVisible = nav.style.display === 'flex';
+                nav.style.display = isVisible ? 'none' : 'flex';
+                
+                if (!isVisible) {
+                    nav.style.flexDirection = 'column';
+                    nav.style.position = 'absolute';
+                    nav.style.top = '70px';
+                    nav.style.left = '0';
+                    nav.style.right = '0';
+                    nav.style.backgroundColor = 'rgba(44, 62, 80, 0.95)';
+                    nav.style.padding = '20px';
+                    nav.style.gap = '20px';
+                    nav.style.backdropFilter = 'blur(10px)';
+                }
+            });
+            
+            // Show home page by default
+            showPage('home');
+        });
+        
+        // Edit mode functionality
+        function toggleEditMode(editId) {
+            const editMode = document.getElementById(editId);
+            editMode.classList.toggle('active');
+        }
+        
+        function saveBreakSettings() {
+            alert('Break settings saved successfully!');
+            toggleEditMode('break-settings-edit');
+        }
+        
+        function cancelBreakSettings() {
+            if(confirm('Are you sure you want to cancel? Any changes will be lost.')) {
+                toggleEditMode('break-settings-edit');
+            }
+        }
+    </script>
+</body>
+</html>
